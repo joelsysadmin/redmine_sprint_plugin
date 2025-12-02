@@ -1,0 +1,21 @@
+<h2>Quadro da Sprint: <%= @sprint.name %></h2>
+<div style="display:flex; gap:20px;">
+  <div class="box" style="flex:1;">
+    <h3>To Do</h3>
+    <% @todo.each do |issue| %>
+      <div class="card"><%= link_to issue.subject, issue_path(issue) %></div>
+    <% end %>
+  </div>
+  <div class="box" style="flex:1;">
+    <h3>Doing</h3>
+    <% @doing.each do |issue| %>
+      <div class="card"><%= link_to issue.subject, issue_path(issue) %></div>
+    <% end %>
+  </div>
+  <div class="box" style="flex:1;">
+    <h3>Done</h3>
+    <% @done.each do |issue| %>
+      <div class="card"><%= link_to issue.subject, issue_path(issue) %></div>
+    <% end %>
+  </div>
+</div>

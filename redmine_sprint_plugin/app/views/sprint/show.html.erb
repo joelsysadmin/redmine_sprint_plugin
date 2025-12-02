@@ -1,0 +1,13 @@
+<h2><%= @sprint.name %></h2>
+<p><strong>Período:</strong> <%= @sprint.start_date %> — <%= @sprint.end_date %></p>
+<h3>Issues da Sprint</h3>
+<% if @issues.any? %>
+  <ul>
+    <% @issues.each do |i| %>
+      <li><%= link_to i.subject, issue_path(i) %> — <%= i.status.name %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>Nenhuma issue adicionada.</p>
+<% end %>
+<%= link_to 'Ver Quadro (Trello)', board_project_sprint_path(@project, @sprint) %>

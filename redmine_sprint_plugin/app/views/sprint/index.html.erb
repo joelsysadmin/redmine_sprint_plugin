@@ -1,0 +1,13 @@
+<h2>Sprints</h2>
+<% if @sprints.any? %>
+  <ul>
+    <% @sprints.each do |s| %>
+      <li><%= link_to s.name, project_sprint_path(@project, s) %> - <%= l(:label_start_date) %>: <%= s.start_date %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>Nenhuma sprint encontrada.</p>
+<% end %>
+<% if User.current.allowed_to?(:manage_sprints, @project) %>
+  <%= link_to 'Nova Sprint', new_project_sprint_path(@project) %>
+<% end %>
